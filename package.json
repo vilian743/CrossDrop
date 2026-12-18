@@ -1,6 +1,6 @@
 {
   "name": "crossdrop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "CrossDrop - Transfert de fichiers P2P",
   "main": "main.js",
   "scripts": {
