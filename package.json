@@ -21,9 +21,9 @@
   "build": {
     "appId": "com.crossdrop.app",
     "publish": {
-    "provider": "github",
-    "owner": "vilian743",
-    "repo": "CrossDrop"
+      "provider": "github",
+      "owner": "vilian743",
+      "repo": "CrossDrop"
     },
     "productName": "CrossDrop",
     "directories": {

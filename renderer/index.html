@@ -1,60 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CrossDrop</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="header">
-    <div class="brand">
-        <div class="logo">C</div>
-        <div>
-            <h1>CrossDrop</h1>
-            <p>Partagez vos fichiers simplement</p>
-        </div>
-    </div>
 
-    <button id="themeToggle" class="theme-toggle" type="button">
-        🌙 Mode sombre
-    </button>
+        <div class="brand">
+            <div class="logo">C</div>
+
+            <div>
+                <h1>CrossDrop</h1>
+                <p>Partagez vos fichiers simplement</p>
+            </div>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button">
+            🌙 Mode sombre
+        </button>
+
     </header>
 
     <main class="container">
 
+        <!-- CONNEXION -->
+
         <section class="connection-card">
+
             <h2>Connexion</h2>
-            <p class="subtitle">Crée une session ou rejoins un appareil.</p>
+
+            <p class="subtitle">
+                Crée une session ou rejoins un appareil.
+            </p>
 
             <div class="connection-actions">
-                <button id="sendBtn" class="primary-btn">
+
+                <button id="sendBtn" class="primary-btn" type="button">
                     Créer une session
                 </button>
 
                 <div class="join-area">
+
                     <input
                         type="text"
                         id="roomCode"
                         placeholder="Code de connexion"
                     >
-                    <button id="joinBtn" class="secondary-btn">
+
+                    <button id="joinBtn" class="secondary-btn" type="button">
                         Rejoindre
                     </button>
+
                 </div>
+
             </div>
 
+            <!-- VALIDATION CRYPTOGRAPHIQUE -->
+
+            <div id="crypto-approval" class="crypto-approval" hidden>
+
+                <h3>🔐 Vérification de sécurité</h3>
+
+                <p class="crypto-description">
+                    Compare les six chiffres affichés sur les deux appareils.
+                </p>
+
+                <div class="verification-code-container">
+
+                    <p class="verification-title">
+                        🔒 Votre code de sécurité
+                    </p>
+
+                    <div
+                        id="verification-code-display"
+                        class="verification-code"
+                        aria-label="Code de vérification à six chiffres"
+                    >
+                        ------
+                    </div>
+
+                    <p class="verification-help">
+                        Vérifie que ce code est exactement identique
+                        à celui affiché sur l'autre appareil.
+                    </p>
+
+                </div>
+
+                <div class="verification-instructions">
+                    Si les codes correspondent, confirme la connexion
+                    sur cet appareil.
+                </div>
+
+                <button
+                    id="confirm-crypto-btn"
+                    type="button"
+                >
+                    ✓ Les codes correspondent
+                </button>
+
+                <button
+                    id="reject-crypto-btn"
+                    type="button"
+                >
+                    ✕ Annuler la connexion
+                </button>
+
+                <p id="crypto-approval-status"></p>
+
+            </div>
+
+            <!-- ETAT SERVEUR -->
+
             <div class="status-area">
+
                 <span class="status-dot"></span>
-                <p id="status">Déconnecté</p>
+
+                <p id="status">
+                    Déconnecté
+                </p>
+
             </div>
 
             <p id="roomDisplay" class="room-display"></p>
+
         </section>
 
+        <!-- TRANSFERT -->
+
         <section class="transfer-card">
+
             <div class="transfer-icon">⇄</div>
 
             <h2>Transférer un fichier</h2>
@@ -63,48 +145,92 @@
                 Sélectionne un fichier à envoyer vers un autre appareil.
             </p>
 
-           <div class="file-area" id="fileArea">
-   		 <div class="file-icon">📁</div>
+            <div class="file-area" id="fileArea">
 
-   		 <p class="file-title">Choisir des fichiers ou un dossier</p>
+                <div class="file-icon">📁</div>
 
-    		<p class="file-description">
-       			 Clique ici pour sélectionner des fichiers ou un dossier complet.
-   		 </p>
+                <p class="file-title">
+                    Choisir des fichiers ou un dossier
+                </p>
 
-    		<input type="file" id="fileInput" multiple>
-    		<input type="file" id="folderInput" webkitdirectory directory multiple>
-	   </div>
+                <p class="file-description">
+                    Clique ici pour sélectionner des fichiers ou un dossier complet.
+                </p>
 
-            <button id="sendFileBtn" class="primary-btn send-btn">
+                <input
+                    type="file"
+                    id="fileInput"
+                    multiple
+                >
+
+                <input
+                    type="file"
+                    id="folderInput"
+                    webkitdirectory
+                    directory
+                    multiple
+                >
+
+            </div>
+
+            <button
+                id="sendFileBtn"
+                class="primary-btn send-btn"
+                type="button"
+            >
                 Envoyer le fichier
             </button>
 
-            <!-- PROGRESSION DU TRANSFERT -->
+            <!-- PROGRESSION -->
+
             <div id="transferProgress" class="transfer-progress" hidden>
+
                 <div class="progress-heading">
-                    <span id="progressLabel">Transfert en cours...</span>
-                    <strong id="progressPercent">0 %</strong>
+
+                    <span id="progressLabel">
+                        Transfert en cours...
+                    </span>
+
+                    <strong id="progressPercent">
+                        0 %
+                    </strong>
+
                 </div>
 
                 <div class="progress-track">
-                    <div id="progressBar" class="progress-bar"></div>
+
+                    <div
+                        id="progressBar"
+                        class="progress-bar"
+                    ></div>
+
                 </div>
 
                 <p id="progressDetails" class="progress-details">
                     0 Mo / 0 Mo
                 </p>
+
             </div>
+
         </section>
 
         <footer>
+
             <p>CrossDrop © 2026</p>
-            <p class="creator">Créé par <strong>Wallace</strong> 🌹</p>
-            <p>Transfert direct entre appareils</p>
+
+            <p class="creator">
+                Créé par <strong>Wallace</strong> 🌹
+            </p>
+
+            <p>
+                Transfert direct entre appareils
+            </p>
+
         </footer>
 
     </main>
 
     <script src="app.js"></script>
+
 </body>
 </html>

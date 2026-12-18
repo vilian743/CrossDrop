@@ -1,3 +1,6 @@
+/* =========================================
+   BASE
+========================================= */
 
 * {
     margin: 0;
@@ -11,14 +14,18 @@ body {
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
+
     background:
         radial-gradient(circle at 15% 15%, rgba(255, 65, 105, 0.40), transparent 40%),
         radial-gradient(circle at 85% 80%, rgba(190, 20, 65, 0.30), transparent 42%),
         linear-gradient(135deg, #fff0f2, #fbd5dc, #f8e0e7, #fff1f3);
+
     background-attachment: fixed;
 }
 
-/* HALOS FLOUTES */
+/* =========================================
+   HALOS FLOUTES
+========================================= */
 
 body::before,
 body::after {
@@ -45,13 +52,22 @@ body::after {
     right: -120px;
 }
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
     background: rgba(255, 255, 255, 0.55);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
+
     border-bottom: 1px solid rgba(255,255,255,0.7);
+
     padding: 22px 8%;
 }
 
@@ -64,14 +80,19 @@ body::after {
 .logo {
     width: 48px;
     height: 48px;
+
     background: linear-gradient(135deg, #ed174c, #a90035);
+
     color: white;
     border-radius: 14px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-size: 27px;
     font-weight: bold;
+
     box-shadow: 0 5px 18px rgba(190, 0, 55, 0.25);
 }
 
@@ -86,7 +107,9 @@ body::after {
     margin-top: 3px;
 }
 
-/* MAIN */
+/* =========================================
+   MAIN
+========================================= */
 
 .container {
     width: 90%;
@@ -94,17 +117,25 @@ body::after {
     margin: 55px auto;
 }
 
-/* CARTES */
+/* =========================================
+   CARTES
+========================================= */
 
 .connection-card,
 .transfer-card {
     background: rgba(255, 255, 255, 0.68);
+
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
+
     border: 1px solid rgba(255,255,255,0.85);
+
     border-radius: 22px;
+
     padding: 30px;
+
     margin-bottom: 25px;
+
     box-shadow: 0 15px 40px rgba(150, 20, 55, 0.10);
 }
 
@@ -121,7 +152,9 @@ h2 {
     margin-bottom: 25px;
 }
 
-/* CONNEXION */
+/* =========================================
+   CONNEXION
+========================================= */
 
 .connection-actions {
     display: flex;
@@ -137,12 +170,19 @@ h2 {
 #roomCode {
     flex: 1;
     min-width: 0;
+
     padding: 13px;
+
     border: 1px solid #edc5d0;
+
     background: rgba(255,255,255,0.8);
+
     border-radius: 10px;
+
     outline: none;
+
     font-size: 14px;
+
     color: #54212e;
 }
 
@@ -151,21 +191,29 @@ h2 {
     box-shadow: 0 0 0 3px rgba(229,44,88,0.12);
 }
 
-/* BOUTONS */
+/* =========================================
+   BOUTONS
+========================================= */
 
 button {
     border: none;
     border-radius: 10px;
+
     padding: 13px 20px;
+
     font-size: 14px;
     font-weight: 600;
+
     cursor: pointer;
+
     transition: all 0.2s ease;
 }
 
 .primary-btn {
     background: linear-gradient(135deg, #f02b59, #bb003d);
+
     color: white;
+
     box-shadow: 0 5px 15px rgba(190, 0, 55, 0.20);
 }
 
@@ -184,32 +232,43 @@ button {
     transform: translateY(-2px);
 }
 
-/* STATUT */
+/* =========================================
+   STATUT
+========================================= */
 
 .status-area {
     display: flex;
     align-items: center;
     gap: 9px;
+
     margin-top: 23px;
+
     color: #b66b7e;
+
     font-size: 13px;
 }
 
 .status-dot {
     width: 9px;
     height: 9px;
+
     background: #ef6464;
+
     border-radius: 50%;
 }
 
 .room-display {
     margin-top: 13px;
+
     color: #c2184b;
+
     font-weight: 600;
     font-size: 14px;
 }
 
-/* TRANSFERT */
+/* =========================================
+   TRANSFERT
+========================================= */
 
 .transfer-card {
     text-align: center;
@@ -218,13 +277,19 @@ button {
 .transfer-icon {
     width: 55px;
     height: 55px;
+
     border-radius: 17px;
+
     background: linear-gradient(135deg, #ffe0e7, #f8c4d1);
+
     color: #c2184b;
+
     font-size: 30px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     margin: 0 auto 18px;
 }
 
@@ -234,15 +299,25 @@ button {
 
 .file-area {
     position: relative;
+
     border: 2px dashed #e9a7b9;
+
     background: rgba(255, 240, 244, 0.75);
+
     border-radius: 17px;
+
     padding: 35px 20px;
+
     margin-bottom: 20px;
+
     transition: 0.2s;
+
     cursor: pointer;
+
     overflow: hidden;
+
     min-height: 180px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -275,20 +350,29 @@ button {
     pointer-events: none;
 }
 
-/* BOUTON INVISIBLE SUR TOUTE LA ZONE */
+/* =========================================
+   BOUTON INVISIBLE SUR LA ZONE DE FICHIER
+========================================= */
 
 .file-picker-overlay {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     padding: 0;
     margin: 0;
+
     border: none;
     border-radius: 15px;
+
     background: transparent;
+
     opacity: 0;
+
     cursor: pointer;
+
     z-index: 5;
 }
 
@@ -298,21 +382,29 @@ button {
     outline-offset: -5px;
 }
 
-/* INPUTS CACHES */
+/* =========================================
+   INPUTS CACHES
+========================================= */
 
 #fileInput,
 #folderInput {
     display: none;
 }
 
-/* INFORMATIONS FICHIERS */
+/* =========================================
+   INFORMATIONS FICHIERS
+========================================= */
 
 .file-selection-info {
     color: #a90035;
+
     font-size: 13px;
     font-weight: 600;
+
     margin-top: 12px;
+
     overflow-wrap: anywhere;
+
     pointer-events: none;
 }
 
@@ -322,13 +414,19 @@ button {
     font-size: 15px;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
     text-align: center;
+
     color: #b77b89;
+
     font-size: 12px;
+
     padding: 15px;
+
     line-height: 1.8;
 }
 
@@ -342,28 +440,39 @@ footer {
     font-weight: 800;
 }
 
-/* PROGRESSION */
+/* =========================================
+   PROGRESSION
+========================================= */
 
 .transfer-progress {
     width: 100%;
+
     margin-top: 25px;
+
     padding: 18px;
+
     box-sizing: border-box;
+
     background: rgba(255, 255, 255, 0.06);
+
     border: 1px solid rgba(255, 255, 255, 0.12);
+
     border-radius: 14px;
 }
 
 .transfer-progress[hidden] {
-    display: none;
+    display: none !important;
 }
 
 .progress-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: 12px;
+
     margin-bottom: 12px;
+
     color: inherit;
 }
 
@@ -374,16 +483,22 @@ footer {
 .progress-track {
     width: 100%;
     height: 12px;
+
     overflow: hidden;
+
     background: rgba(128, 128, 128, 0.25);
+
     border-radius: 20px;
 }
 
 .progress-bar {
     width: 0%;
     height: 100%;
+
     background: linear-gradient(90deg, #4776e6, #38c7a5);
+
     border-radius: 20px;
+
     transition: width 0.15s ease;
 }
 
@@ -393,54 +508,45 @@ footer {
     opacity: 0.75;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   FENETRE DE SELECTION
+========================================= */
 
-@media (max-width: 550px) {
-    .header {
-        padding: 18px 5%;
-    }
-
-    .container {
-        margin: 30px auto;
-    }
-
-    .connection-card,
-    .transfer-card {
-        padding: 22px 17px;
-    }
-
-    .join-area {
-        flex-direction: column;
-    }
-
-    .join-area button {
-        width: 100%;
-    }
-}
-
-/* Fenêtre de sélection personnalisée */
 .selection-modal {
     position: fixed;
     inset: 0;
+
     z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 20px;
+
     background: rgba(25, 10, 30, 0.55);
+
     backdrop-filter: blur(9px);
+
     animation: modalFadeIn 0.2s ease;
 }
 
 .selection-modal-card {
     width: 100%;
     max-width: 430px;
+
     padding: 30px;
+
     border: 1px solid rgba(255, 255, 255, 0.45);
+
     border-radius: 24px;
+
     background: rgba(255, 245, 250, 0.96);
+
     box-shadow: 0 20px 60px rgba(50, 10, 40, 0.25);
+
     text-align: center;
+
     animation: modalSlideIn 0.25s ease;
 }
 
@@ -466,22 +572,35 @@ footer {
 .selection-option {
     display: flex;
     align-items: center;
+
     gap: 15px;
+
     width: 100%;
+
     padding: 16px;
+
     border: 1px solid rgba(190, 100, 155, 0.2);
+
     border-radius: 16px;
+
     background: white;
+
     color: #512b49;
+
     text-align: left;
+
     cursor: pointer;
+
     transition: 0.2s ease;
 }
 
 .selection-option:hover {
     transform: translateY(-2px);
+
     border-color: #d77bb5;
+
     background: #fff4fa;
+
     box-shadow: 0 6px 18px rgba(190, 100, 155, 0.13);
 }
 
@@ -489,34 +608,49 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 48px;
     height: 48px;
+
     flex-shrink: 0;
+
     border-radius: 14px;
+
     background: #fce7f3;
+
     font-size: 25px;
 }
 
 .selection-option-title {
     display: block;
+
     margin-bottom: 4px;
+
     font-size: 15px;
     font-weight: 700;
 }
 
 .selection-option-description {
     display: block;
+
     color: #90798a;
+
     font-size: 12px;
 }
 
 .selection-modal-cancel {
     margin-top: 18px;
+
     padding: 10px 20px;
+
     border: none;
+
     background: transparent;
+
     color: #987b91;
+
     font-size: 14px;
+
     cursor: pointer;
 }
 
@@ -524,9 +658,18 @@ footer {
     color: #c34b91;
 }
 
+/* =========================================
+   ANIMATIONS
+========================================= */
+
 @keyframes modalFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes modalSlideIn {
@@ -534,30 +677,33 @@ footer {
         opacity: 0;
         transform: translateY(12px) scale(0.97);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
 }
 
-/* BOUTON MODE SOMBRE */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
+/* =========================================
+   BOUTON MODE SOMBRE
+========================================= */
 
 .theme-toggle {
     padding: 10px 15px;
+
     border: 1px solid rgba(215, 25, 79, 0.25);
+
     border-radius: 12px;
+
     background: rgba(255, 255, 255, 0.65);
+
     color: #a90035;
+
     font-size: 13px;
     font-weight: 600;
+
     white-space: nowrap;
+
     transition: 0.2s ease;
 }
 
@@ -566,26 +712,18 @@ footer {
     transform: translateY(-2px);
 }
 
-@media (max-width: 450px) {
-    .header {
-        flex-wrap: wrap;
-    }
-
-    .theme-toggle {
-        margin-left: auto;
-    }
-}
-
-/* ============================= */
-/* MODE SOMBRE CROSSDROP */
-/* ============================= */
+/* =========================================
+   MODE SOMBRE CROSSDROP
+========================================= */
 
 body.dark-mode {
     color: #f8e8ed;
+
     background:
         radial-gradient(circle at 15% 15%, rgba(190, 20, 65, 0.25), transparent 40%),
         radial-gradient(circle at 85% 80%, rgba(100, 20, 65, 0.30), transparent 42%),
         linear-gradient(135deg, #160d16, #24101d, #301321, #180d18);
+
     background-attachment: fixed;
 }
 
@@ -617,13 +755,17 @@ body.dark-mode footer {
 body.dark-mode .connection-card,
 body.dark-mode .transfer-card {
     background: rgba(43, 22, 39, 0.82);
+
     border-color: rgba(255, 255, 255, 0.09);
+
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
 
 body.dark-mode #roomCode {
     background: rgba(20, 10, 20, 0.85);
+
     border-color: #754056;
+
     color: #fff0f5;
 }
 
@@ -671,7 +813,9 @@ body.dark-mode .room-display {
 
 body.dark-mode .theme-toggle {
     background: rgba(70, 35, 55, 0.85);
+
     color: #ffd0df;
+
     border-color: rgba(255, 150, 190, 0.3);
 }
 
@@ -679,10 +823,13 @@ body.dark-mode .theme-toggle:hover {
     background: #65304d;
 }
 
-/* Fenêtre de sélection */
+/* =========================================
+   FENETRE DE SELECTION EN MODE SOMBRE
+========================================= */
 
 body.dark-mode .selection-modal-card {
     background: rgba(39, 19, 35, 0.98);
+
     border-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -696,12 +843,15 @@ body.dark-mode .selection-modal-card p {
 
 body.dark-mode .selection-option {
     background: #321b2c;
+
     border-color: #654056;
+
     color: #ffe8f0;
 }
 
 body.dark-mode .selection-option:hover {
     background: #482338;
+
     border-color: #d77bb5;
 }
 
@@ -717,21 +867,347 @@ body.dark-mode .selection-modal-cancel {
     color: #d3a6b8;
 }
 
-
-
-/* =====================================
+/* =========================================
    EFFET GLISSER-DEPOSER
-===================================== */
+========================================= */
 
 .file-area.drag-over {
     border-color: #d7194f;
+
     background: rgba(255, 225, 233, 0.95);
+
     box-shadow: 0 0 0 4px rgba(215, 25, 79, 0.12);
+
     transform: scale(1.01);
 }
 
 body.dark-mode .file-area.drag-over {
     border-color: #ff6f9c;
+
     background: rgba(75, 25, 48, 0.95);
+
     box-shadow: 0 0 0 4px rgba(255, 111, 156, 0.15);
+}
+
+/* =========================================
+   VERIFICATION CRYPTOGRAPHIQUE
+========================================= */
+
+.crypto-approval {
+    margin-top: 24px;
+
+    padding: 24px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    border: 1px solid rgba(215, 25, 79, 0.15);
+
+    color: #54212e;
+
+    box-shadow: 0 8px 25px rgba(150, 20, 55, 0.08);
+
+    animation: approvalAppear 0.3s ease;
+}
+
+/* Empêche l'affichage lorsque la popup est cachée. */
+
+.crypto-approval[hidden] {
+    display: none !important;
+}
+
+.crypto-approval h3 {
+    margin-bottom: 12px;
+
+    font-size: 21px;
+
+    color: #8f1839;
+}
+
+.crypto-approval p {
+    line-height: 1.6;
+}
+
+.crypto-description {
+    font-size: 14px;
+    color: #9c6172;
+}
+
+/* =========================================
+   CONTENEUR DU CODE
+========================================= */
+
+.verification-code-container {
+    width: 100%;
+
+    margin: 22px auto;
+
+    padding: 22px 15px;
+
+    border-radius: 16px;
+
+    background: rgba(255, 235, 241, 0.9);
+
+    border: 1px solid rgba(215, 25, 79, 0.15);
+
+    text-align: center;
+
+    color: #54212e;
+}
+
+.verification-title {
+    margin-bottom: 12px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #8f1839;
+}
+
+/* =========================================
+   CODE A SIX CHIFFRES
+========================================= */
+
+.verification-code {
+    display: block;
+
+    width: 100%;
+
+    margin: 15px auto;
+
+    padding: 15px 5px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    color: #c2184b;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 42px;
+
+    font-weight: 900;
+
+    letter-spacing: 8px;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    user-select: all;
+}
+
+.verification-help {
+    margin-top: 12px;
+
+    font-size: 12px;
+
+    color: #9c6172;
+
+    line-height: 1.6;
+}
+
+.verification-instructions {
+    margin: 15px 0;
+
+    font-size: 13px;
+
+    color: #9c6172;
+
+    line-height: 1.6;
+}
+
+/* =========================================
+   BOUTONS DE VALIDATION
+========================================= */
+
+.crypto-approval button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: all 0.2s ease;
+}
+
+.crypto-approval button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    opacity: 0.9;
+}
+
+.crypto-approval button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+#confirm-crypto-btn {
+    background: #16a34a;
+
+    color: white;
+}
+
+#reject-crypto-btn {
+    background: #dc2626;
+
+    color: white;
+}
+
+#crypto-approval-status {
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    color: #8f1839;
+
+    line-height: 1.6;
+}
+
+/* =========================================
+   VERIFICATION EN MODE SOMBRE
+========================================= */
+
+body.dark-mode .crypto-approval {
+    background: rgba(43, 22, 39, 0.95);
+
+    border-color: rgba(255, 142, 174, 0.2);
+
+    color: #ffe8f0;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .crypto-approval h3 {
+    color: #ff8eae;
+}
+
+body.dark-mode .crypto-description {
+    color: #e0b7c7;
+}
+
+/*
+    Le conteneur utilise une surface sombre.
+    Il ne doit surtout pas reprendre un fond blanc.
+*/
+
+body.dark-mode .verification-code-container {
+    background: rgba(25, 12, 24, 0.95);
+
+    border-color: rgba(255, 142, 174, 0.2);
+
+    color: #ffe8f0;
+
+    box-shadow: none;
+}
+
+body.dark-mode .verification-title {
+    color: #ff9fba;
+}
+
+body.dark-mode .verification-code {
+    background: rgba(70, 30, 53, 0.85);
+
+    color: #ff8eae;
+
+    border: 1px solid rgba(255, 142, 174, 0.2);
+}
+
+body.dark-mode .verification-help,
+body.dark-mode .verification-instructions {
+    color: #d9b3c2;
+}
+
+body.dark-mode #crypto-approval-status {
+    color: #ffe8f0;
+}
+
+/* =========================================
+   ANIMATION DE LA POPUP
+========================================= */
+
+@keyframes approvalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .connection-card,
+    .transfer-card {
+        padding: 22px 17px;
+    }
+
+    .join-area {
+        flex-direction: column;
+    }
+
+    .join-area button {
+        width: 100%;
+    }
+
+    .crypto-approval {
+        padding: 18px 14px;
+    }
+
+    .verification-code-container {
+        padding: 18px 10px;
+    }
+
+    .verification-code {
+        font-size: 34px;
+        letter-spacing: 6px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+    }
 }
